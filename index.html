@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CO2 Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h2>CO2 Analytics</h2>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showChart('missing')">
+                    <span>Data Quality</span>
+                </button>
+                <button class="nav-btn" onclick="showChart('trend')">
+                    <span>Global Trend</span>
+                </button>
+                <button class="nav-btn" onclick="showChart('top10')">
+                    <span>Top Emitters</span>
+                </button>
+                <button class="nav-btn" onclick="showChart('pop')">
+                    <span>Pop vs CO2</span>
+                </button>
+                <button class="nav-btn premium-btn" onclick="showChart('clusters')">
+                    <span>Cluster Analysis</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <div class="header">
+                <h1>Dashboard Overview</h1>
+                <p id="chart-description">Select a visualization to view details.</p>
+            </div>
+
+            <div class="chart-container">
+                <img id="main-image" src="images/data_quality_missing_values.png" alt="Visualization">
+            </div>
+
+            <!-- Interactivity View (Hidden by default) -->
+            <div id="interactive-view" class="chart-container"
+                style="display: none; flex-direction: column; gap: 20px;">
+                <div class="d3-row" style="display: flex; gap: 20px; width: 100%; height: 100%;">
+                    <div id="scatter-plot" style="flex: 1; height: 100%;"></div>
+                    <div id="bar-chart" style="flex: 1; height: 100%;"></div>
+                </div>
+                <div style="text-align: center; color: var(--text-secondary); font-size: 0.9em;">
+                    Hover over elements to see Brushing & Linking effects.
+                </div>
+            </div>
+
+            <div class="analysis-container">
+                <h3>Analysis & Insights</h3>
+                <div id="analysis-content">
+                    <p>Select a visualization to see the detailed analysis.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
